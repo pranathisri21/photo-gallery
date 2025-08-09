@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Personal Gallery Design System - Warm, emotional, immersive */
+
+@layer base {
+  :root {
+    /* Warm, neutral palette for personal memories */
+    --background: 35 15% 97%;
+    --foreground: 30 8% 15%;
+
+    --card: 35 20% 99%;
+    --card-foreground: 30 8% 15%;
+
+    --popover: 35 20% 99%;
+    --popover-foreground: 30 8% 15%;
+
+    /* Warm earthy primary - like golden hour */
+    --primary: 28 85% 45%;
+    --primary-foreground: 35 15% 97%;
+    --primary-glow: 28 95% 65%;
+
+    /* Soft warm secondary */
+    --secondary: 35 25% 92%;
+    --secondary-foreground: 30 12% 25%;
+
+    /* Muted tones for subtle elements */
+    --muted: 35 15% 95%;
+    --muted-foreground: 30 6% 55%;
+
+    /* Accent - warm rose for highlights */
+    --accent: 345 75% 75%;
+    --accent-foreground: 30 8% 15%;
+
+    --destructive: 0 75% 60%;
+    --destructive-foreground: 35 15% 97%;
+
+    --border: 35 20% 88%;
+    --input: 35 20% 88%;
+    --ring: 28 85% 45%;
+
+    --radius: 0.75rem;
+
+    /* Gallery-specific colors */
+    --gallery-bg: 35 12% 96%;
+    --gallery-card: 35 20% 99%;
+    --gallery-overlay: 30 8% 15%;
+    
+    /* Gradients for immersive experience */
+    --gradient-warm: linear-gradient(135deg, hsl(28 85% 45%), hsl(345 75% 75%));
+    --gradient-subtle: linear-gradient(180deg, hsl(35 15% 97%), hsl(35 12% 96%));
+    --gradient-overlay: linear-gradient(180deg, transparent, hsl(30 8% 15% / 0.8));
+    
+    /* Shadows for depth */
+    --shadow-soft: 0 4px 20px hsl(30 8% 15% / 0.08);
+    --shadow-medium: 0 8px 40px hsl(30 8% 15% / 0.12);
+    --shadow-strong: 0 20px 60px hsl(30 8% 15% / 0.20);
+    
+    /* Animation easing */
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Dark mode with warm undertones */
+    --background: 30 15% 8%;
+    --foreground: 35 15% 92%;
+
+    --card: 30 18% 10%;
+    --card-foreground: 35 15% 92%;
+
+    --popover: 30 18% 10%;
+    --popover-foreground: 35 15% 92%;
+
+    --primary: 28 85% 55%;
+    --primary-foreground: 30 15% 8%;
+    --primary-glow: 28 95% 70%;
+
+    --secondary: 30 12% 15%;
+    --secondary-foreground: 35 15% 85%;
+
+    --muted: 30 10% 12%;
+    --muted-foreground: 30 6% 65%;
+
+    --accent: 345 75% 65%;
+    --accent-foreground: 30 15% 8%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 35 15% 92%;
+
+    --border: 30 12% 18%;
+    --input: 30 12% 18%;
+    --ring: 28 85% 55%;
+
+    /* Dark gallery colors */
+    --gallery-bg: 30 15% 6%;
+    --gallery-card: 30 18% 10%;
+    --gallery-overlay: 35 15% 92%;
+    
+    /* Dark gradients */
+    --gradient-warm: linear-gradient(135deg, hsl(28 85% 55%), hsl(345 75% 65%));
+    --gradient-subtle: linear-gradient(180deg, hsl(30 15% 8%), hsl(30 15% 6%));
+    --gradient-overlay: linear-gradient(180deg, transparent, hsl(35 15% 92% / 0.8));
+    
+    /* Dark shadows */
+    --shadow-soft: 0 4px 20px hsl(0 0% 0% / 0.3);
+    --shadow-medium: 0 8px 40px hsl(0 0% 0% / 0.4);
+    --shadow-strong: 0 20px 60px hsl(0 0% 0% / 0.6);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+}
+
+@layer components {
+  /* Gallery specific utilities */
+  .gallery-bg {
+    background: hsl(var(--gallery-bg));
+  }
+  
+  .gallery-card {
+    background: hsl(var(--gallery-card));
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .gallery-overlay {
+    background: var(--gradient-overlay);
+  }
+  
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+  
+  .gradient-subtle {
+    background: var(--gradient-subtle);
+  }
+  
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+  
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+  
+  .shadow-strong {
+    box-shadow: var(--shadow-strong);
+  }
+  
+  /* Smooth animations */
+  .animate-fade-in {
+    animation: fadeIn 0.6s var(--ease-smooth);
+  }
+  
+  .animate-scale-in {
+    animation: scaleIn 0.4s var(--ease-bounce);
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.5s var(--ease-smooth);
+  }
+  
+  /* Hover effects for gallery items */
+  .gallery-item {
+    transition: all 0.3s var(--ease-smooth);
+  }
+  
+  .gallery-item:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: var(--shadow-medium);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
